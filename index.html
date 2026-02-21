@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teoria del colore – Mixer</title>
+  <style>
+    :root{
+      --maxw: 1020px;
+      --radius: 18px;
+      --pad: 16px;
+      --gap: 14px;
+      --border: #e6e6e6;
+      --text: #111;
+      --muted: #4a4a4a;
+      --bg: #ffffff;
+      --soft: #f6f6f6;
+      --link: #0b57d0;
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      margin:0;
+      color:var(--text);
+      background: var(--bg);
+    }
+    header{
+      padding: 22px 14px 14px;
+      border-bottom: 1px solid #eee;
+      background: linear-gradient(180deg, #fafafa, #ffffff);
+    }
+    .wrap{max-width: var(--maxw); margin: 0 auto;}
+    h1{font-size: 22px; margin:0 0 6px;}
+    .sub{margin:0; color: var(--muted); font-size: 14px; line-height: 1.35;}
+    main{padding: 14px;}
+    .hero{
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: var(--soft);
+      display: grid;
+      gap: 10px;
+    }
+    .hero .k{display:flex; flex-wrap:wrap; gap:8px;}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.7);
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: var(--gap);
+      margin-top: 14px;
+    }
+    @media (min-width: 900px){
+      .grid{grid-template-columns: 1fr 1fr;}
+      h1{font-size: 24px;}
+    }
+    .card{
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--pad);
+      background:#fff;
+      display:grid;
+      gap: 10px;
+      min-height: 140px;
+    }
+    .card h2{margin:0; font-size: 16px;}
+    .card p{margin:0; color: var(--muted); font-size: 13px; line-height:1.35;}
+    .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top: 4px;}
+    a.btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,.12);
+      text-decoration:none;
+      color: var(--text);
+      background:#fff;
+      font-weight: 650;
+      font-size: 13px;
+    }
+    a.btn.primary{
+      background: var(--link);
+      color:#fff;
+      border-color: rgba(0,0,0,0);
+    }
+    a.btn:active{transform: translateY(1px);}
+    footer{
+      padding: 18px 14px 26px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: #f3f3f3;
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Teoria del colore – Mixer</h1>
+    <p class="sub">
+      Strumenti interattivi per esplorare HSL, RGB, luminanza e un modello operativo dell’“armonia secondo Itten”.
+      Ottimizzati per smartphone.
+    </p>
+
+    <div class="hero">
+      <div class="k">
+        <span class="pill">HSL → RGB</span>
+        <span class="pill">Luminanza Y (sRGB)</span>
+        <span class="pill">Mix in luce lineare</span>
+        <span class="pill">Controlli: complementari · grigio · bilanciamento</span>
+      </div>
+      <div class="small">
+        Suggerimento: apri prima il mixer unico e poi, se serve, passa ai mixer “tematici”.
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="grid">
+      <section class="card">
+        <h2>Mixer unico (consigliato)</h2>
+        <p>
+          Imposta due colori in HSL, leggi RGB e luminanza, miscela e verifica le condizioni operative di armonia (Itten):
+          complementarità, tendenza al grigio e bilanciamento vettoriale. Include auto-neutralizzazione.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="./mixer_unico_itten_hsl_rgb_luminanza.html">Apri mixer unico</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Mixer RGB (0–100) – media pesata</h2>
+        <p>
+          Due colori in RGB percentuale (0–100) e mix con parametro <code>a</code>.
+          Include un controllo “quasi grigio” basato su vicinanza tra canali.
+        </p>
+        <div class="actions">
+          <a class="btn" href="./mixer_rgb_media_pesata_0_100_mobile.html">Apri</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Mixer RGB (0–100) – luminanza</h2>
+        <p>
+          Visualizza Y e consente un target di luminanza con opzione auto-calcolo di <code>a</code>.
+          Utile per collegare colore e “quantità di luce”.
+        </p>
+        <div class="actions">
+          <a class="btn" href="./mixer_luminanza_0_100_mobile.html">Apri</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Mixer HSL – base</h2>
+        <p>
+          Due colori in HSL, conversione RGB e mix in luce lineare. Utile per capire l’effetto separato di tono,
+          saturazione e luminosità.
+        </p>
+        <div class="actions">
+          <a class="btn" href="./mixer_hsl_tono_saturazione_luminosita_mobile.html">Apri</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Mixer HSL – controllo luminanza (“grigio medio”)</h2>
+        <p>
+          Target di luminanza e tolleranza, con opzione auto-calcolo di <code>a</code>. Versione “fisica” per
+          discutere la differenza tra neutralizzazione percettiva e luminanza.
+        </p>
+        <div class="actions">
+          <a class="btn" href="./mixer_hsl_con_controllo_luminanza_grigio_medio_mobile.html">Apri</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Note rapide (per studenti)</h2>
+        <p>
+          <b>HSL</b> descrive il colore con tono/saturazione/luminosità. <b>RGB</b> è la codifica per schermi.
+          La <b>luminanza Y</b> è una misura di “chiarezza” (energia percepita) pesata sui canali.
+        </p>
+        <p>
+          L’“armonia secondo Itten” qui è un <i>modello operativo</i>: utile per sperimentare con numeri e grafica,
+          ma non sostituisce la valutazione visiva/compositiva.
+        </p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Pubblicazione su GitHub Pages: assicurati che questi file siano nella root del repository e che Pages punti al branch corretto.
+  </div>
+</footer>
+</body>
+</html>
